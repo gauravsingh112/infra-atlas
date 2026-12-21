@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">InfraAtlas</title>
+  <desc id="desc">AI infrastructure interview studio with an illustrated stack of compute layers.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#171b34"/><stop offset=".65" stop-color="#28224e"/><stop offset="1" stop-color="#493386"/></linearGradient>
+    <linearGradient id="chip" x2="1" y2="1"><stop stop-color="#d4c9ff"/><stop offset="1" stop-color="#7458e6"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#bbaeff" stroke-opacity=".11"/></pattern>
+  </defs>
+  <rect width="1200" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="24" fill="url(#grid)"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <rect x="60" y="55" width="242" height="30" rx="15" fill="#ffffff" fill-opacity=".09" stroke="#bbaeff" stroke-opacity=".4"/>
+    <text x="78" y="75" fill="#c9bcff" font-size="13" font-weight="700" letter-spacing="2">INTERVIEW STUDIO</text>
+    <text x="57" y="174" fill="#fff" font-size="76" font-weight="750" letter-spacing="-4">InfraAtlas</text>
+    <text x="61" y="219" fill="#e2ddff" font-size="25" font-weight="600">AI Infrastructure Architect</text>
+    <text x="61" y="256" fill="#b9bdd8" font-size="19">Foundations, system design and interview practice</text>
+    <text x="61" y="313" fill="#ac9aff" font-size="13" font-weight="700" letter-spacing="2">LEARN  ·  PRACTISE  ·  DESIGN</text>
+  </g>
+  <g transform="translate(770 20)" stroke="#c2b4ff" stroke-width="2" stroke-linejoin="round">
+    <ellipse cx="196" cy="184" rx="177" ry="93" transform="rotate(-20 196 184)" fill="none" opacity=".26"/>
+    <path d="m52 245 144-76 144 72-144 78z" fill="#5d45b6"/>
+    <path d="m52 245 144 74v13L52 258z" fill="#392979"/>
+    <path d="m196 319 144-78v13l-144 78z" fill="#7055c9"/>
+    <path d="m52 198 144-76 144 72-144 78z" fill="#7155d5"/>
+    <path d="m52 198 144 74v13L52 211z" fill="#433181"/>
+    <path d="m196 272 144-78v13l-144 78z" fill="#8062df"/>
+    <path d="m52 151 144-76 144 72-144 78z" fill="url(#chip)"/>
+    <path d="m52 151 144 74v13L52 164z" fill="#493492"/>
+    <path d="m196 225 144-78v13l-144 78z" fill="#8263e0"/>
+    <path d="m93 151 103-55 103 51-103 55z" fill="#5540ad"/>
+    <path d="m120 151 76-40 76 37-76 40z" fill="#ab98ff"/>
+    <path d="m146 151 50-26 50 24-50 27z" fill="#e1d8ff"/>
+    <g fill="#e0d8ff" stroke="none"><circle cx="33" cy="106" r="4"/><circle cx="347" cy="93" r="4"/><circle cx="353" cy="242" r="4"/></g>
+    <g fill="none" opacity=".7"><path d="M33 106h23l22 18M347 93h-22l-18 18M353 242h-12"/></g>
+  </g>
+</svg>
