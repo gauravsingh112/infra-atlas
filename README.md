@@ -6,7 +6,7 @@
     <img alt="Offline ready" src="https://img.shields.io/badge/study-offline%20ready-16755d">
   </p>
   <p><strong>A practical, progressive study studio for AI infrastructure architect interviews.</strong></p>
-  <p><a href="https://gauravsingh112.github.io/infra-atlas/">Open the live study site</a></p>
+  <p><a href="https://gauravsingh112.github.io/infra-atlas/">Study site via GitHub Pages</a> · Available after Pages is enabled</p>
   <p><a href="#get-started">Get started</a> · <a href="#curriculum">Curriculum</a> · <a href="#study-tools">Study tools</a> · <a href="#development">Development</a></p>
 </div>
 
