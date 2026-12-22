@@ -24,7 +24,11 @@ for(const route of ["overview","prerequisites","diagnostic","lessons","questions
  context.location.hash="#"+route;
  run("render()");
  assert.ok(element("app").innerHTML.includes("InfraAtlas"),"Missing shell: "+route);
+ assert.ok(element("app").innerHTML.includes('aria-label="Go back"'),"Missing Back button: "+route);
 }
+context.location.hash="#lesson/example";
+run("backToPrevious()");
+assert.equal(context.location.hash,"overview");
 context.location.hash="#calculator";
 run("render()");
 assert.ok(element("calcresult").innerHTML.includes("432,000")||element("calcresult").innerHTML.includes("4,32,000"));

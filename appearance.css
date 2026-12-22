@@ -34,6 +34,11 @@
 .appearance-toggle {display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:30px;padding:7px 11px;font-size:12px;font-weight:650;white-space:nowrap}
 .appearance-toggle:hover {border-color:var(--purple)}
 .appearance-toggle svg {width:17px;height:17px;color:var(--purple)}
+.back-button {display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--white);color:var(--ink);font-size:13px;font-weight:650;white-space:nowrap}
+.back-button svg {width:16px;height:16px;transform:rotate(180deg);color:var(--purple)}
+.back-button:hover:not(:disabled) {border-color:var(--purple)}
+.back-button:disabled {opacity:.45;cursor:default}
+.topbar .crumb {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .appearance-name::after {content:"Iris daylight"}
 [data-appearance="sand"] .appearance-name::after {content:"Warm sand"}
 [data-appearance="forest"] .appearance-name::after {content:"Forest moss"}
@@ -49,5 +54,5 @@
 ::view-transition-old(root),::view-transition-new(root) {animation:none;mix-blend-mode:normal}
 ::view-transition-new(root) {animation:atlas-reveal .55s cubic-bezier(.2,.7,.2,1) both}
 @keyframes atlas-reveal {from{clip-path:circle(0 at var(--appearance-x,90%) var(--appearance-y,5%))}to{clip-path:circle(150vmax at var(--appearance-x,90%) var(--appearance-y,5%))}}
-@media(max-width:760px) {.appearance-toggle {padding:7px}.appearance-name {display:none}.atlas-footer {align-items:flex-start;flex-direction:column}}
+@media(max-width:760px) {.topbar {gap:8px}.topbar .topbadge {display:none}.appearance-toggle {padding:7px}.appearance-name {display:none}.back-button {padding:7px}.atlas-footer {align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce) {::view-transition-old(root),::view-transition-new(root),.appearance-ripple {animation:none!important}}

@@ -26,10 +26,26 @@ function persist(){try{localStorage.setItem("infra-atlas-progress",JSON.stringif
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function go(route){location.hash=route}
 function route(){return (location.hash.slice(1)||"overview").split("/")}
+let atlasDepth=0;
+try{
+ const history=window.history;
+ if(history){
+  atlasDepth=Number.isInteger(history.state?.infraAtlasDepth)?history.state.infraAtlasDepth:0;
+  history.replaceState({...history.state,infraAtlasDepth:atlasDepth},"",location.href);
+  window.addEventListener("hashchange",()=>{
+   if(Number.isInteger(history.state?.infraAtlasDepth)) atlasDepth=history.state.infraAtlasDepth;
+   else {atlasDepth++;history.replaceState({...history.state,infraAtlasDepth:atlasDepth},"",location.href)}
+  });
+ }
+}catch(_){}
+function backToPrevious(){
+ if(atlasDepth>0 && window.history){window.history.back();return}
+ if(route()[0]!=="overview")go("overview");
+}
 function refs(keys){return keys.map(k=>'<a class="resource" href="'+esc(sources[k][1])+'" target="_blank" rel="noopener">'+esc(sources[k][0])+' ↗</a>').join("")}
 function shell(active,title,body){
  const pct=Math.round(saved.done.length/lessons.length*100);
- document.getElementById("app").innerHTML='<div class="shell"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark">'+icon("cpu")+'</div><div><div class="brandname">InfraAtlas</div><div class="brandtag">Interview studio</div></div></div><div class="navlabel">Workspace</div>'+nav.slice(0,6).map(n=>navButton(n,active)).join("")+'<div class="navlabel">Study tools</div>'+nav.slice(6).map(n=>navButton(n,active)).join("")+'<div class="sidefoot"><div class="sidecard"><strong>Learning progress</strong><div class="progress"><i style="width:'+pct+'%"></i></div><p>'+saved.done.length+' of '+lessons.length+' lessons complete · '+pct+'%</p></div></div></aside><main class="main"><header class="topbar"><button class="menu" data-action="menu" aria-label="Toggle navigation">'+icon("menu")+'</button><div class="crumb">Workspace &nbsp; / &nbsp; <b>'+esc(title)+'</b></div><button class="appearance-toggle" data-appearance-toggle type="button" aria-label="Change reading theme" title="Change reading theme">'+icon("spark")+'<span class="appearance-name" aria-hidden="true"></span></button><div class="topbadge"><i class="dot"></i> India interview track</div></header><div class="content">'+body+atlasFooter()+'</div></main></div>';
+ document.getElementById("app").innerHTML='<div class="shell"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark">'+icon("cpu")+'</div><div><div class="brandname">InfraAtlas</div><div class="brandtag">Interview studio</div></div></div><div class="navlabel">Workspace</div>'+nav.slice(0,6).map(n=>navButton(n,active)).join("")+'<div class="navlabel">Study tools</div>'+nav.slice(6).map(n=>navButton(n,active)).join("")+'<div class="sidefoot"><div class="sidecard"><strong>Learning progress</strong><div class="progress"><i style="width:'+pct+'%"></i></div><p>'+saved.done.length+' of '+lessons.length+' lessons complete · '+pct+'%</p></div></div></aside><main class="main"><header class="topbar"><button class="menu" data-action="menu" aria-label="Toggle navigation">'+icon("menu")+'</button><button class="back-button" type="button" data-action="back" aria-label="Go back" '+(active==="overview"&&atlasDepth===0?"disabled":"")+'>'+icon("arrow")+'<span>Back</span></button><div class="crumb">Workspace &nbsp; / &nbsp; <b>'+esc(title)+'</b></div><button class="appearance-toggle" data-appearance-toggle type="button" aria-label="Change reading theme" title="Change reading theme">'+icon("spark")+'<span class="appearance-name" aria-hidden="true"></span></button><div class="topbadge"><i class="dot"></i> India interview track</div></header><div class="content">'+body+atlasFooter()+'</div></main></div>';
 }
 function atlasFooter(){
  const links=[["GitHub","https://github.com/gauravsingh112","github"],["LinkedIn","https://www.linkedin.com/in/gaurav-singh-035276264/","linkedin"],["X","https://x.com/_iamgsr_","x"],["Email","mailto:gauravsr1901@gmail.com","gmail"]];
@@ -134,7 +150,7 @@ document.addEventListener("click",e=>{
  if(b.dataset.done){let id=b.dataset.done;saved.done=saved.done.includes(id)?saved.done.filter(x=>x!==id):[...saved.done,id];persist();lessonPage(id);return}
  if(b.dataset.choice!==undefined&&choice===null){choice=Number(b.dataset.choice);if(choice===quiz[qi][2])score++;quizPage();return}
  if(b.dataset.rate!==undefined){ratings.push(b.dataset.rate==="1");mi++;revealed=false;mockPage();return}
- switch(b.dataset.action){case "menu":document.getElementById("sidebar").classList.toggle("open");break;case "nextquiz":qi++;choice=null;quizPage();break;case "restart":qi=0;score=0;choice=null;quizPage();break;case "nextdiag":if(dchoice!==null){let d=preDiagnostic[di];dresults.push({id:d.id,correct:dchoice===d.question[2]});di++;dchoice=null;diagnosticPage()}break;case "resetdiag":di=0;dchoice=null;dresults=[];diagnosticPage();break;case "reveal":{let note=document.getElementById("notes").value;revealed=true;mockPage();document.getElementById("notes").value=note;break}case "resetmock":mi=0;ratings=[];revealed=false;mockPage();break}
+ switch(b.dataset.action){case "back":backToPrevious();break;case "menu":document.getElementById("sidebar").classList.toggle("open");break;case "nextquiz":qi++;choice=null;quizPage();break;case "restart":qi=0;score=0;choice=null;quizPage();break;case "nextdiag":if(dchoice!==null){let d=preDiagnostic[di];dresults.push({id:d.id,correct:dchoice===d.question[2]});di++;dchoice=null;diagnosticPage()}break;case "resetdiag":di=0;dchoice=null;dresults=[];diagnosticPage();break;case "reveal":{let note=document.getElementById("notes").value;revealed=true;mockPage();document.getElementById("notes").value=note;break}case "resetmock":mi=0;ratings=[];revealed=false;mockPage();break}
 });
 document.addEventListener("input",e=>{if(e.target.id==="qsearch")filterQuestions();if(e.target.id==="gsearch")filterGloss();if(["rps","tokens","throughput","head","gpus","hours","price"].includes(e.target.id))calculate()});
 document.addEventListener("change",e=>{if(e.target.id==="qtopic")filterQuestions();if(e.target.dataset.day!==undefined){let i=Number(e.target.dataset.day);saved.days=e.target.checked?[...new Set([...saved.days,i])]:saved.days.filter(x=>x!==i);persist()}});
